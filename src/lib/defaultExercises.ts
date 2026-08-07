@@ -1,0 +1,25 @@
+import type { Exercise } from '../types'
+
+export const defaultExercises: Exercise[] = [
+  { id: 'bench-press', name: 'Bench Press', muscleGroup: 'Chest' },
+  { id: 'incline-db-press', name: 'Incline Dumbbell Press', muscleGroup: 'Chest' },
+  { id: 'push-up', name: 'Push-Up', muscleGroup: 'Chest' },
+  { id: 'deadlift', name: 'Deadlift', muscleGroup: 'Back' },
+  { id: 'pull-up', name: 'Pull-Up', muscleGroup: 'Back' },
+  { id: 'barbell-row', name: 'Barbell Row', muscleGroup: 'Back' },
+  { id: 'lat-pulldown', name: 'Lat Pulldown', muscleGroup: 'Back' },
+  { id: 'squat', name: 'Back Squat', muscleGroup: 'Legs' },
+  { id: 'leg-press', name: 'Leg Press', muscleGroup: 'Legs' },
+  { id: 'lunge', name: 'Lunge', muscleGroup: 'Legs' },
+  { id: 'romanian-deadlift', name: 'Romanian Deadlift', muscleGroup: 'Legs' },
+  { id: 'overhead-press', name: 'Overhead Press', muscleGroup: 'Shoulders' },
+  { id: 'lateral-raise', name: 'Lateral Raise', muscleGroup: 'Shoulders' },
+  { id: 'bicep-curl', name: 'Bicep Curl', muscleGroup: 'Arms' },
+  { id: 'tricep-dip', name: 'Tricep Dip', muscleGroup: 'Arms' },
+  { id: 'plank', name: 'Plank', muscleGroup: 'Core' },
+  { id: 'crunch', name: 'Crunch', muscleGroup: 'Core' },
+  { id: 'running', name: 'Running', muscleGroup: 'Cardio' },
+  { id: 'cycling', name: 'Cycling', muscleGroup: 'Cardio' },
+  { id: 'jump-rope', name: 'Jump Rope', muscleGroup: 'Cardio' },
+  { id: 'burpee', name: 'Burpee', muscleGroup: 'Full Body' },
+]
