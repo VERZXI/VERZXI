@@ -1,5 +1,4 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Plus, Trash2, Save } from 'lucide-react'
 import { useFitness } from '../context/FitnessContext'
 import { Card } from '../components/Card'
@@ -10,9 +9,8 @@ function newSet(): SetEntry {
   return { id: uid(), reps: 10, weight: 0 }
 }
 
-export default function LogWorkout() {
+export default function LogWorkout({ onSaved }: { onSaved?: () => void }) {
   const { exercises, addWorkout } = useFitness()
-  const navigate = useNavigate()
 
   const [name, setName] = useState('Workout')
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10))
@@ -77,7 +75,7 @@ export default function LogWorkout() {
       exercises: entries,
     }
     addWorkout(workout)
-    navigate('/history')
+    onSaved?.()
   }
 
   return (

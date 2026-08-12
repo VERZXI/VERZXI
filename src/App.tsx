@@ -1,27 +1,38 @@
+import { useState } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import GreetingSplash from './components/GreetingSplash'
 import { FitnessProvider } from './context/FitnessContext'
-import Dashboard from './pages/Dashboard'
-import Exercises from './pages/Exercises'
-import History from './pages/History'
-import LogWorkout from './pages/LogWorkout'
-import Progress from './pages/Progress'
+import { NutritionProvider } from './context/NutritionContext'
+import { ProfileProvider } from './context/ProfileContext'
+import Home from './pages/Home'
+import WorkoutsHub from './pages/WorkoutsHub'
+import Meals from './pages/Meals'
+import Planner from './pages/Planner'
+import Profile from './pages/Profile'
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true)
+
   return (
-    <FitnessProvider>
-      <HashRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="log" element={<LogWorkout />} />
-            <Route path="history" element={<History />} />
-            <Route path="progress" element={<Progress />} />
-            <Route path="exercises" element={<Exercises />} />
-          </Route>
-        </Routes>
-      </HashRouter>
-    </FitnessProvider>
+    <ProfileProvider>
+      <FitnessProvider>
+        <NutritionProvider>
+          {showSplash && <GreetingSplash onDone={() => setShowSplash(false)} />}
+          <HashRouter>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="workouts" element={<WorkoutsHub />} />
+                <Route path="meals" element={<Meals />} />
+                <Route path="plan" element={<Planner />} />
+                <Route path="profile" element={<Profile />} />
+              </Route>
+            </Routes>
+          </HashRouter>
+        </NutritionProvider>
+      </FitnessProvider>
+    </ProfileProvider>
   )
 }
 
