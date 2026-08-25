@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Jarvis agent
+agent/.env
+agent/data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
